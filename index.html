@@ -538,6 +538,7 @@ body.v-cmyk .intro .medal,body.v-white .intro .medal{box-shadow:0 0 0 1px rgba(1
 
 <script>
 (function(){
+  function boot(){
   var q=new URLSearchParams(location.search);
   var v=q.get('v')||'cmyk';
   function setV(n){
@@ -565,6 +566,8 @@ body.v-cmyk .intro .medal,body.v-white .intro .medal{box-shadow:0 0 0 1px rgba(1
   }
   window.addEventListener('load',function(){ requestAnimationFrame(function(){ requestAnimationFrame(apply); }); });
   setTimeout(apply,120);
+}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',boot);}else{boot();}
 })();
 </script>
 
